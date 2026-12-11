@@ -1,9 +1,9 @@
 # Ordered HMM Pretraining
 
-Code for the paper *Ordered HMM Pretraining*. It trains a 3D Vision Transformer on
-unlabeled seismic volumes with pseudo-labels from a hidden Markov model (HMM) whose
-states can only advance with depth, and evaluates the frozen encoder on three
-interpretation tasks:
+Code for the paper *Ordered Hidden Markov Model Pretraining for Self-Supervised 3D
+Seismic Representation Learning*. It trains a 3D Vision Transformer on unlabeled seismic
+volumes with pseudo-labels from a hidden Markov model (HMM) whose states can only
+advance with depth, and evaluates the frozen encoder on three interpretation tasks:
 
 | Survey | Task |
 | --- | --- |

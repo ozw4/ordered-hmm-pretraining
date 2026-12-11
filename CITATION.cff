@@ -2,6 +2,9 @@ cff-version: 1.2.0
 message: Please cite the paper and the archived version of this software.
 title: Ordered HMM Pretraining
 type: software
+abstract: >-
+  Code for the paper "Ordered Hidden Markov Model Pretraining for
+  Self-Supervised 3D Seismic Representation Learning".
 version: 1.0.0
 license: MIT
 authors:
