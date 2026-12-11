@@ -1,0 +1,99 @@
+# Settings shared by the three surveys. Survey files override single entries.
+seed: 42                  # encoders, pseudo-labels and prototype heads
+decoder_seed: 42000       # every downstream decoder
+
+model:
+  patch_size: [8, 8, 8]
+  encoder_dim: 384
+  encoder_depth: 8
+  encoder_heads: 6
+  decoder_dim: 256
+  decoder_depth: 4
+  decoder_heads: 4
+
+crop:
+  crop_size: [128, 128, 128]
+  min_valid_fraction: 0.1
+  max_attempts: 16
+
+preprocessing:
+  normalized_clip: 8.0
+  agc_window: 65
+  agc_eps: 1.0e-3
+  agc_clip: 5.0
+  zero_time_radius: 16
+  zero_trace_radius: 1
+
+pretrain:
+  samples_per_epoch: 10000
+  workers: 8
+  weight_decay: 0.05
+  grad_clip: 1.0
+  mae:
+    epochs: 100
+    batch_size: 16
+    lr: 1.0e-4
+    precision: float32
+    mask_ratio: 0.75
+    visible_weight: 0.1
+    target_eps: 1.0e-6
+    target_min_std: 0.05
+  mae_continue:           # "no HMM" baseline for the MAE initialization
+    epochs: 25
+    batch_size: 16
+    lr: 1.0e-5
+    precision: float32
+    unfreeze_blocks: 1
+  bt:
+    epochs: 3
+    batch_size: 16
+    lr: 1.0e-4
+    precision: float32
+    regions: 128
+    window: [2, 2, 1]
+    noise_std: 0.6
+    projector_dim: 384
+    redundancy_weight: 0.005
+    eps: 1.0e-4
+  ordered:                # also used for unordered k-means labels
+    epochs: 25
+    batch_size: 16
+    lr: 1.0e-5
+    encoder_lr: 1.0e-5
+    precision: float32
+    unfreeze_blocks: 1
+    projection_dim: 128
+    temperature: 0.1
+    usage_weight: 0.005
+    entropy_floor_fraction: 0.5
+
+embedding:
+  window: [128, 128, 128]
+  overlap: [64, 64, 64]
+  min_valid_fraction: 0.5
+  precision: float32
+
+clustering:
+  ks: [6, 8, 10]
+  edge_margin_tokens: [8, 8, 0]
+  sample_tokens: 1000000
+  min_group_count: 32
+  pca_components: 64
+  minibatch_size: 8192
+  chunk_size: 65536
+  iterations: 10
+  same_cost: 0.03
+  advance_cost: 0.0
+  initial_weight: 0.25
+  terminal_weight: 0.25
+
+decoder:                  # downstream decoders on frozen embeddings
+  hidden_channels: [128, 64, 32]
+  core_tokens: [8, 8, 8]
+  halo_tokens: [1, 1, 1]
+  epochs: 50
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  precision: float16
+  steps_per_epoch: null   # null: every labeled tile once per epoch

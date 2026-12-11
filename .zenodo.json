@@ -1,0 +1,21 @@
+{
+  "title": "Ordered HMM Pretraining",
+  "description": "Code for Ordered HMM Pretraining: self-supervised pretraining of 3D seismic encoders with pseudo-labels from an ordered hidden Markov model, and its evaluation on facies classification (F3), channel segmentation (Parihaka) and horizon interpretation (Volve). The code is released under the MIT License. The figures of the paper in the directory figures/ show third-party data and are not covered by that license; see figures/README.md.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Ozawa, Mitsuyuki",
+      "affiliation": "JGI, Inc.",
+      "orcid": "0000-0002-4397-6914"
+    }
+  ],
+  "keywords": [
+    "seismic interpretation",
+    "self-supervised learning",
+    "hidden Markov model",
+    "vision transformer"
+  ]
+}

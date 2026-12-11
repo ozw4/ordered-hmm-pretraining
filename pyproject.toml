@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ordered-hmm-pretraining"
+version = "1.0.0"
+description = "Ordered HMM pretraining of 3D seismic encoders and its downstream evaluation"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.6",
+    "segyio>=1.9.13",
+    "torch>=2.6",
+]
+
+[project.scripts]
+ordered-hmm = "ordered_hmm.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+# Versions with which the code was checked against the results of the paper.
+[tool.uv]
+constraint-dependencies = [
+    "matplotlib==3.10.9",
+    "numpy==2.2.6",
+    "scikit-learn==1.7.2",
+    "segyio==1.9.14",
+    "torch==2.13.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ordered_hmm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["B", "C4", "D", "E", "F", "I", "NPY", "PTH", "RUF", "SIM", "UP", "W"]
+ignore = [
+    "D107",          # class docstrings describe the arguments
+    "D203", "D213",  # conflict with D211 and D212
+    "NPY002",        # the published runs seed NumPy's global generator
+    "RUF001", "RUF002", "RUF003",  # "±" and "–" are intended
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite the paper and the archived version of this software.
+title: Ordered HMM Pretraining
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Ozawa
+    given-names: Mitsuyuki
+    affiliation: JGI, Inc.
+    orcid: https://orcid.org/0000-0002-4397-6914
+keywords:
+  - seismic interpretation
+  - self-supervised learning
+  - hidden Markov model
+  - vision transformer

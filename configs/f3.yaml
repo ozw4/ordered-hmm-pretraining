@@ -1,0 +1,16 @@
+# F3 facies classification, North Sea.
+decoder:
+  steps_per_epoch: 440    # tiles drawn with replacement
+
+# Section lines are survey line numbers. Small, medium and large budgets use the
+# first one, two and four inlines and crosslines of each layout.
+labels:
+  first_line: {inline: 100, crossline: 300}
+  validation: {inline: [150], crossline: [350, 750]}
+  rows_per_class: {small: 25, medium: 50, large: 100}
+  layouts:
+    - {inline: [350, 450, 550, 250], crossline: [575, 900, 1025, 450]}
+    - {inline: [470, 570, 270, 370], crossline: [925, 1050, 475, 600]}
+    - {inline: [290, 590, 390, 490], crossline: [1075, 500, 625, 950]}
+    - {inline: [310, 410, 510, 610], crossline: [525, 850, 975, 1100]}
+    - {inline: [430, 530, 630, 330], crossline: [875, 1000, 1125, 550]}

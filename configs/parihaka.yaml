@@ -1,0 +1,16 @@
+# Parihaka channel segmentation, New Zealand.
+decoder:
+  precision: float32
+
+# Section lines are zero-based indices of the prepared volume. Small, medium and
+# large budgets use the first one, two and four inlines and crosslines of a layout.
+labels:
+  first_line: {inline: 0, crossline: 0}
+  validation: {inline: [350], crossline: [200]}
+  train_voxels: {small: 1377214, medium: 2752416, large: 5496784}
+  layouts:
+    - {inline: [50, 250, 490, 690], crossline: [20, 120, 260, 380]}
+    - {inline: [290, 520, 700, 90], crossline: [140, 270, 390, 40]}
+    - {inline: [550, 710, 130, 400], crossline: [280, 400, 60, 160]}
+    - {inline: [720, 170, 430, 580], crossline: [405, 80, 240, 290]}
+    - {inline: [210, 460, 610, 730], crossline: [100, 250, 300, 410]}

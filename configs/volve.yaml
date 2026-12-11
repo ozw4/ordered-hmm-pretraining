@@ -1,0 +1,31 @@
+# Volve horizon interpretation, North Sea.
+pretrain:
+  mae:
+    batch_size: 4
+    precision: bfloat16
+  mae_continue:
+    batch_size: 4
+    precision: bfloat16
+  ordered:
+    batch_size: 4
+
+embedding:
+  min_valid_fraction: 1.0
+  precision: bfloat16
+
+decoder:
+  core_tokens: [8, 8, 27]
+  halo_tokens: [1, 1, 0]
+
+# Section lines are survey line numbers. Small, medium and large budgets use the
+# first one, two and four inlines and crosslines of each layout.
+labels:
+  first_line: {inline: 9961, crossline: 1961}
+  window: [552, 768]      # decoded time samples
+  validation: {inline: [10180], crossline: [2258]}
+  layouts:
+    - {inline: [9980, 10070, 10160, 10250], crossline: [2010, 2110, 2210, 2310]}
+    - {inline: [9998, 10088, 10178, 10268], crossline: [2030, 2130, 2230, 2330]}
+    - {inline: [10016, 10106, 10196, 10286], crossline: [2050, 2150, 2250, 2350]}
+    - {inline: [10034, 10124, 10214, 10304], crossline: [2070, 2170, 2270, 2370]}
+    - {inline: [10052, 10142, 10232, 10322], crossline: [2090, 2190, 2290, 2390]}
