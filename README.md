@@ -71,8 +71,12 @@ ordered-hmm decode --survey f3 --init mae --condition hmm_k6810
 
 ## Citation
 
-Please cite the paper and the archived version of this software. `CITATION.cff` holds
-the citation data.
+Please cite the paper and the archived version of this software:
+
+> Ozawa, M. (2026). Ordered HMM Pretraining (Version 1.0.0) [Software]. Zenodo.
+> https://doi.org/10.5281/zenodo.25080171
+
+`CITATION.cff` holds the citation data.
 
 ## License
 

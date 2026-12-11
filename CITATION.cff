@@ -6,6 +6,9 @@ abstract: >-
   Code for the paper "Ordered Hidden Markov Model Pretraining for
   Self-Supervised 3D Seismic Representation Learning".
 version: 1.0.0
+date-released: 2026-12-11
+doi: 10.5281/zenodo.25080171
+repository-code: https://github.com/ozw4/ordered-hmm-pretraining
 license: MIT
 authors:
   - family-names: Ozawa
